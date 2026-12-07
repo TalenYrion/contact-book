@@ -10,6 +10,7 @@ int main() {
   ContactBook::Contact b;
   ContactBook c;
   std::string filename = "contactbook.txt";
+  int contactOrder;
 
   c.load(filename);
   while (isActive) {
@@ -17,6 +18,7 @@ int main() {
     std::cout << "\n\n\n\n1.Add contact\n";
     std::cout << "2.Load contact\n";
     std::cout << "3.Exit\n";
+    std::cout << "4.Remove\n";
 
     if (!(std::cin >> option)) {
       std::cin.clear();
@@ -51,6 +53,13 @@ int main() {
     case 3: {
       isActive = false;
       break;
+    }
+    case 4: {
+      if (!(std::cin >> contactOrder)) {
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "invalid input\n";
+      }
+      c.remove(contactOrder);
     }
     default: {
       std::cout << "invalid input\n";

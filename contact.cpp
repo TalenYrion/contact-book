@@ -42,8 +42,15 @@ void ContactBook::load(const std::string &filename) {
   }
 }
 
-void ContactBook::resetVector() { contacts.clear(); }
-
 const std::vector<ContactBook::Contact> &ContactBook::getContacts() const {
   return contacts;
+}
+
+void ContactBook::remove(const int conatctOrder) {
+  size_t index = conatctOrder - 1;
+  if (conatctOrder > 0 && index < contacts.size()) {
+    contacts.erase(contacts.begin() + 1);
+  }
+
+  std::cout << "contact " << conatctOrder << " delete.\n";
 }
