@@ -9,8 +9,9 @@ public:
     std::string phone;
   };
   void add(std::string &n, std::string &p);
-  void save(const std::string &filename = "contactBook.txt") const;
+  void save(const std::string &filename) const;
   void load(const std::string &filename);
+  const std::vector<Contact> &getContacts () const;
 
 private:
   std::vector<Contact> contacts;

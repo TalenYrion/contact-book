@@ -1,5 +1,6 @@
 #include "contact.h"
 #include <fstream>
+#include <iostream>
 #include <string>
 
 void ContactBook::add(std::string &name, std::string &phone) {
@@ -12,4 +13,33 @@ void ContactBook::save(const std::string &filename) const {
     outFile << c.name << ": " << c.phone << "\n";
   }
   outFile.close();
+}
+
+void ContactBook::load(const std::string &filename) {
+  std::ifstream inFile(filename);
+
+  if (!inFile) {
+    std::cout << "couldnt open file\n";
+    return;
+  }
+
+  std::string line;
+  while (std::getline(inFile, line)) {
+    size_t separator = line.find(':');
+    if (separator != std::string::npos) {
+      Contact b;
+      b.name = line.substr(0, separator);
+      b.phone = line.substr(separator + 1);
+
+      // delete the space before phone
+      if (!b.phone.empty() && b.phone[0] == ' ') {
+        b.phone.erase(0, 1);
+      }
+      contacts.push_back(b);
+    }
+  }
+}
+
+const std::vector<ContactBook::Contact> &ContactBook::getContacts() const {
+  return contacts;
 }
