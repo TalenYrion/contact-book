@@ -11,6 +11,7 @@ int main() {
   ContactBook c;
   std::string filename = "contactbook.txt";
 
+  c.load(filename);
   while (isActive) {
 
     std::cout << "\n\n\n\n1.Add contact\n";
@@ -42,10 +43,14 @@ int main() {
       break;
     }
     case 2: {
-      c.load(filename);
       for (const auto &b : c.getContacts()) {
         std::cout << b.name << ": " << b.phone << "\n";
       }
+      break;
+    }
+    case 3: {
+      isActive = false;
+      break;
     }
     default: {
       std::cout << "invalid input\n";

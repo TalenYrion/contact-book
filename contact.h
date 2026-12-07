@@ -11,7 +11,8 @@ public:
   void add(std::string &n, std::string &p);
   void save(const std::string &filename) const;
   void load(const std::string &filename);
-  const std::vector<Contact> &getContacts () const;
+  const std::vector<Contact> &getContacts() const;
+  void resetVector();
 
 private:
   std::vector<Contact> contacts;

@@ -9,10 +9,12 @@ void ContactBook::add(std::string &name, std::string &phone) {
 
 void ContactBook::save(const std::string &filename) const {
   std::ofstream outFile(filename);
+  if (!outFile) {
+    return;
+  }
   for (const auto &c : contacts) {
     outFile << c.name << ": " << c.phone << "\n";
   }
-  outFile.close();
 }
 
 void ContactBook::load(const std::string &filename) {
@@ -39,6 +41,8 @@ void ContactBook::load(const std::string &filename) {
     }
   }
 }
+
+void ContactBook::resetVector() { contacts.clear(); }
 
 const std::vector<ContactBook::Contact> &ContactBook::getContacts() const {
   return contacts;
