@@ -62,15 +62,17 @@ void ContactBook::edit(const int contactOrder, const std::string name,
     auto &currectContact = contacts[index];
     currectContact.name = name;
     currectContact.phone = phone;
- }
+  }
 }
 
- std::vector<ContactBook::Contact> ContactBook::search (const std::string text) const{
-    std::vector<Contact> results;
-    for (const auto & c : contacts){
-        if(c.name.find(text) != std::string::npos || c.phone.find(text) != std::string::npos){
-            results.push_back(c);
-        }
+std::vector<ContactBook::Contact>
+ContactBook::search(const std::string text) const {
+  std::vector<Contact> results;
+  for (const auto &c : contacts) {
+    if (c.name.find(text) != std::string::npos ||
+        c.phone.find(text) != std::string::npos) {
+      results.push_back(c);
     }
-    return results;
+  }
+  return results;
 }

@@ -62,17 +62,22 @@ int main() {
 
       std::cout << "Enter the contact number: \n";
       if (!(std::cin >> contactOrder)) {
+        std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << "invalid input\n";
+        continue;
       }
       c.remove(contactOrder);
       c.save(filename);
       contactOrder = 1;
+
+      break;
     }
     case 5: {
 
       std::cout << "Enter the contact number: \n";
       if (!(std::cin >> contactOrder)) {
+        std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << "invalid input\n";
         continue;
@@ -92,6 +97,7 @@ int main() {
                 << newName << ": " << newPhone << "\n";
 
       contactOrder = 1;
+      break;
     }
     case 6: {
       std::string text;
@@ -101,13 +107,20 @@ int main() {
         std::cout << "invalid input\n";
         continue;
       };
-
+      auto results = c.search(text);
+      if (results.empty()) {
+        std::cout << "No match was found\n";
+      } else {
+        for (const auto &b : results) {
+          std::cout << contactOrder << ". " << b.name << " " << b.phone << "\n";
+        }
+      }
       break;
     }
 
     default: {
       std::cout << "invalid input\n";
-      continue;
+      break;
     }
     }
   }
