@@ -19,6 +19,8 @@ int main() {
     std::cout << "2.Load contact\n";
     std::cout << "3.Exit\n";
     std::cout << "4.Remove\n";
+    std::cout << "5.Edit\n";
+    std::cout << "6.search\n";
 
     if (!(std::cin >> option)) {
       std::cin.clear();
@@ -48,7 +50,7 @@ int main() {
       for (const auto &b : c.getContacts()) {
         std::cout << contactOrder << ". " << b.name << ": " << b.phone << "\n";
         contactOrder++;
-      } 
+      }
       contactOrder = 1;
       break;
     }
@@ -58,7 +60,7 @@ int main() {
     }
     case 4: {
 
-                std::cout << "Enter the contact number: \n";
+      std::cout << "Enter the contact number: \n";
       if (!(std::cin >> contactOrder)) {
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << "invalid input\n";
@@ -67,6 +69,42 @@ int main() {
       c.save(filename);
       contactOrder = 1;
     }
+    case 5: {
+
+      std::cout << "Enter the contact number: \n";
+      if (!(std::cin >> contactOrder)) {
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "invalid input\n";
+        continue;
+      };
+      std::string newName, newPhone;
+
+      std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+
+      std::cout << "Enter Full name: \n";
+      std::getline(std::cin, newName);
+      std::cout << "Enter Phone number: \n";
+      std::getline(std::cin, newPhone);
+
+      c.edit(contactOrder, newName, newPhone);
+      c.save(filename);
+      std::cout << "contact no " << contactOrder << " updated to \n"
+                << newName << ": " << newPhone << "\n";
+
+      contactOrder = 1;
+    }
+    case 6: {
+      std::string text;
+      std::cout << "search for a contact \n";
+      if (!(std::cin >> text)) {
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << "invalid input\n";
+        continue;
+      };
+
+      break;
+    }
+
     default: {
       std::cout << "invalid input\n";
       continue;

@@ -14,6 +14,8 @@ public:
   void remove(const int contactOrder);
   void edit (const int contactOrder, const std::string name, const std::string phone);
 
+  std::vector<Contact> search (const std::string text) const;
+
   const std::vector<Contact> &getContacts() const;
 
 private:
