@@ -49,8 +49,20 @@ const std::vector<ContactBook::Contact> &ContactBook::getContacts() const {
 void ContactBook::remove(const int conatctOrder) {
   size_t index = conatctOrder - 1;
   if (conatctOrder > 0 && index < contacts.size()) {
-    contacts.erase(contacts.begin() + 1);
+    contacts.erase(contacts.begin() + index);
   }
 
-  std::cout << "contact " << conatctOrder << " delete.\n";
+  std::cout << "contact number " << conatctOrder << " deleted.\n";
+}
+
+void ContactBook::edit(const int contactOrder, const std::string name,
+                       const std::string phone) {
+  size_t index = contactOrder - 1;
+  if (contactOrder > 0 && index < contacts.size()) {
+    auto &currectContact = contacts[index];
+    currectContact.name = name;
+    currectContact.phone = phone;
+    std::cout << "contact no " << contactOrder << "updated to \n"
+              << currectContact.name << ": " << currectContact.phone << "\n";
+  }
 }

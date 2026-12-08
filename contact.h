@@ -12,6 +12,7 @@ public:
   void save(const std::string &filename) const;
   void load(const std::string &filename);
   void remove(const int contactOrder);
+  void edit (const int contactOrder, const std::string name, const std::string phone);
 
   const std::vector<Contact> &getContacts() const;
 
